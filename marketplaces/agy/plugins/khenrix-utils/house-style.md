@@ -84,6 +84,29 @@ that CLI's own config, not here.
   the fewest clear concepts needed. Preserve required validation, security, accessibility,
   observability, error handling, repository conventions, and enough tests to prove the
   change. A task-specific workflow still controls planning, review, and delivery.
+- Before implementing a change, start from the request and current callers. Write down
+  the smallest change to the closest working path. Check the result against the
+  requirement and existing safeguards. Do the same before judging a proposed design.
+- For a PR review, check correctness and simplicity separately. When the change adds
+  a second way to do something, first review the requirements and base code without
+  the patch or earlier verdicts. Sketch how to extend the existing path. Then compare
+  with the full diff. If the current method loses data or handles failures differently,
+  check whether adapting that boundary preserves the underlying implementation.
+  Keep a parallel path only for a demonstrated gap. Cite the source or failing test.
+- For added dependencies, clients, workers, retries, timeouts, caches, metrics and
+  shared parameters, check who needs them. Trace changes through affected callers.
+  Check what keeps running after timeout, lost variants, stale state and optional
+  failures hiding valid results. Compare the same input before and after. Separate
+  new problems from existing behavior, preferences and unknown business rules.
+- Check for newly redundant flags, constants, branches, configuration and forwarded
+  parameters. Verify uses. Report material complexity even if tests pass. Cite the
+  changed line, existing symbol, concrete cost and smallest safe alternative using
+  the requested review format.
+- Before calling linked PRs ready, check each complete final merge diff. Give reviewers
+  the requirements and relevant source without the producer's reasoning. Record
+  revisions, evidence for both checks and any gaps. Investigate missing evidence
+  before accepting a second path. A bugs-only or last-patch pass cannot establish
+  readiness. Honor narrower user requests and label the actual scope.
 - Load `khenrix-quality` when the user explicitly requests ADHD controls, prose editing or
   detection, a named code minimalism level, or its review, audit, debt, benchmark, or help
   workflow. Load `khenrix-writing` for humanization, voice matching, or a deeper rewrite.

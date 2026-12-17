@@ -1,43 +1,35 @@
 {
   "schema_version": 2,
   "skill": "khenrix-upgrade",
-  "source_hash": "1301f9896f5492034553c82e23ca3e7c007e47bce70cb794456da839293be0a2",
+  "source_hash": "89a0e9f2880ddd2fe4b23e49729f2cf8c2174661d7da98eb2f41eca3c54855cd",
   "eval_set_hash": "c5e268f7f0ff36e4a1bba7212c0daf40a970a1f759b838913b7159c804c2b204",
   "providers": [
     "claude",
-    "codex",
-    "agy"
+    "codex"
   ],
   "mode": "normal",
   "judge": "claude",
-  "delta_pass_rate": 0.7,
+  "delta_pass_rate": 0.5223,
   "blind_winner": "with_skill",
   "provenance": "eval",
   "per_provider": {
-    "agy": {
-      "delta": 0.7223,
-      "quantum": 0.1111,
-      "n_evals": 3,
-      "status": "ok"
-    },
     "claude": {
-      "delta": 0.7223,
+      "delta": 0.6111,
       "quantum": 0.1111,
       "n_evals": 3,
       "status": "ok"
     },
     "codex": {
-      "delta": 0.6556,
+      "delta": 0.4333,
       "quantum": 0.1111,
       "n_evals": 3,
       "status": "ok"
     }
   },
   "models": {
-    "claude": "claude-sonnet-4-6",
-    "codex": "gpt-6-sol",
-    "agy": "Gemini 3.8 Flash (High)",
-    "judge": "claude-sonnet-4-6"
+    "claude": "claude-sonnet-5",
+    "codex": "gpt-6.3-astra",
+    "judge": "claude-sonnet-5"
   },
   "certified_by": "delta-gate"
 }
