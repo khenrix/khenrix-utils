@@ -87,6 +87,20 @@ that CLI's own config, not here.
 - Before implementing a change, start from the request and current callers. Write down
   the smallest change to the closest working path. Check the result against the
   requirement and existing safeguards. Do the same before judging a proposed design.
+- Before editing or reviewing each changed file, compare the nearest examples of
+  the same operation. Follow how they represent values, declare APIs and arrange
+  tests. A second use alone does not justify moving one inline value out of a table
+  or exposing a private detail. Keep shared names where peers already share them.
+  For each exception, identify the contract that needs it or use the local pattern.
+- Give simplicity its own pass over the complete diff, separate from defects.
+  Start with the request and source, without earlier verdicts. Record the nearest
+  peer for each file and why any difference is necessary. Flag needless indirection
+  even when used twice. Cite the cost and smallest fix. Leave unrelated peers alone.
+- Check the rule beyond the examples. Test the nearest excluded case as well as
+  the intended one. At limits, check just below, at and just above. For external
+  input, trace malformed and missing values through the actual parser. For integer
+  fields, try a fraction that rounds or truncates to an accepted value. Check
+  blanks and nulls against omission. Typed fixtures can hide conversion bugs.
 - For a PR review, check correctness and simplicity separately. When the change adds
   a second way to do something, first review the requirements and base code without
   the patch or earlier verdicts. Sketch how to extend the existing path. Then compare
