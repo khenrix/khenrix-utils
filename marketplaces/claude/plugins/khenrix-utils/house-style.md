@@ -101,14 +101,22 @@ that CLI's own config, not here.
   input, trace malformed and missing values through the actual parser. For integer
   fields, try a fraction that rounds or truncates to an accepted value. Check
   blanks and nulls against omission. Typed fixtures can hide conversion bugs.
-- For a PR review, check correctness and simplicity separately. When the change adds
-  a second way to do something, first review the requirements and base code without
-  the patch or earlier verdicts. Sketch how to extend the existing path. Then compare
-  with the full diff. If the current method loses data or handles failures differently,
-  check whether adapting that boundary preserves the underlying implementation.
-  Keep a parallel path only for a demonstrated gap. Cite the source or failing test.
-- For added dependencies, clients, workers, retries, timeouts, caches, metrics and
-  shared parameters, check who needs them. Trace changes through affected callers.
+- Review each PR from the request, base code and callers before reading feedback.
+  Sketch the smallest change before reading the patch. Compare each full merge
+  diff, including linked PRs, against that sketch. Check who owns each decision
+  in similar flows. For integrations, distinguish making the call, interpreting
+  the response and applying product rules.
+- Even without comments, test the strongest simpler alternative. What breaks if
+  we remove the addition, reuse the closest helper or adapt its boundary? Trace
+  the same input through both paths. A required behavior alone cannot justify
+  every layer around it.
+- Try to disprove each finding, including your own. Check the actual implementation,
+  runtime wiring and test setup the claim depends on. If an excerpt leaves out a
+  deciding fact, retrieve it or report the gap. Do not assume the missing behavior.
+- In the simplicity pass, account separately for each added dependency, client,
+  worker, retry, timeout, cache, metric or shared parameter. Record a line per
+  material choice with its caller and the smallest fix or a concrete example
+  that justifies keeping it. Cite the source or test even when the choice is sound.
   Check what keeps running after timeout, lost variants, stale state and optional
   failures hiding valid results. Compare the same input before and after. Separate
   new problems from existing behavior, preferences and unknown business rules.
@@ -116,11 +124,21 @@ that CLI's own config, not here.
   parameters. Verify uses. Report material complexity even if tests pass. Cite the
   changed line, existing symbol, concrete cost and smallest safe alternative using
   the requested review format.
-- Before calling linked PRs ready, check each complete final merge diff. Give reviewers
-  the requirements and relevant source without the producer's reasoning. Record
-  revisions, evidence for both checks and any gaps. Investigate missing evidence
-  before accepting a second path. A bugs-only or last-patch pass cannot establish
-  readiness. Honor narrower user requests and label the actual scope.
+- Give independent reviewers the request and source without the author's reasoning,
+  discussion or prior verdicts. Before opening feedback, record both passes with
+  revisions, findings, justified choices and gaps. Keep rationale outside the
+  defect list. If feedback was already visible, say so. Preserve the requested
+  reviewer format and scope.
+- For PR readiness or follow-up, the owner then reads every page of PR comments,
+  review bodies and threads, including replies, outdated and resolved items. Check
+  each point against the current code. Link each to a verified fix, a reason to keep
+  the code with a concrete example, or an outstanding issue and what would settle it.
+  Account for duplicates and acknowledgments. Distinguish new facts from misses.
+- Draft a short local reply for each unanswered point. Explain what changed, why
+  the simpler option fails or what remains open. Do not send or resolve without
+  authorization. Recheck changed revisions and new feedback. With missing pages,
+  unchecked changes or outstanding material issues, report the gap and withhold
+  readiness. Local and narrower reviews can stand on their own.
 - Load `khenrix-quality` when the user explicitly requests ADHD controls, prose editing or
   detection, a named code minimalism level, or its review, audit, debt, benchmark, or help
   workflow. Load `khenrix-writing` for humanization, voice matching, or a deeper rewrite.

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "skill": "khenrix-upgrade",
-  "source_hash": "b1fae2f14a781493b52841eb705034565611537247b979450e303e9b6f2ede60",
+  "source_hash": "0036eebba8ba1559c4201afeee6b9753c82cbecc9468d2fe1dae493a1130d7eb",
   "eval_set_hash": "c5e268f7f0ff36e4a1bba7212c0daf40a970a1f759b838913b7159c804c2b204",
   "providers": [
     "claude",
@@ -9,18 +9,18 @@
   ],
   "mode": "normal",
   "judge": "claude",
-  "delta_pass_rate": 0.6112,
+  "delta_pass_rate": 0.5139,
   "blind_winner": "with_skill",
   "provenance": "eval",
   "per_provider": {
     "claude": {
-      "delta": 0.6112,
+      "delta": 0.5278,
       "quantum": 0.1111,
       "n_evals": 3,
       "status": "ok"
     },
     "codex": {
-      "delta": 0.6112,
+      "delta": 0.5,
       "quantum": 0.1111,
       "n_evals": 3,
       "status": "ok"

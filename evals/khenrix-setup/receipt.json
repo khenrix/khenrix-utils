@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "skill": "khenrix-setup",
-  "source_hash": "8deff6df8747924152059578e98e52c580d885572ac21597509ddd60ffffbc38",
+  "source_hash": "2bed0d22d5713e8f0dc4deac254c8a1f6033f5b559741ca4afc8e2d42269c98e",
   "eval_set_hash": "208aa340ba018b1b9bfd9ff8c8646cc5347be586fb7e229f5a673d3e82ead105",
   "providers": [
     "claude",
